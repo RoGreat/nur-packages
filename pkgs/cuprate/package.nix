@@ -50,10 +50,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ln -s ${monero-cli}/bin/monerod monerod
   '';
 
-  env = {
-    # https://doc.rust-lang.org/beta/unstable-book/compiler-environment-variables/RUSTC_BOOTSTRAP.html
-    RUSTC_BOOTSTRAP = 1;
-  };
+  # https://nixos.org/manual/nixpkgs/stable/#using-community-maintained-rust-toolchains
+  env.RUSTC_BOOTSTRAP = 1;
 
   meta = {
     description = "Modular Monero node written in Rust";

@@ -100,10 +100,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     })
   ];
 
-  env = {
-    # https://doc.rust-lang.org/beta/unstable-book/compiler-environment-variables/RUSTC_BOOTSTRAP.html
-    RUSTC_BOOTSTRAP = 1;
-  };
+  # https://nixos.org/manual/nixpkgs/stable/#using-community-maintained-rust-toolchains
+  env.RUSTC_BOOTSTRAP = 1;
 
   meta = {
     description = "GUI Uniting P2Pool And XMRig";
